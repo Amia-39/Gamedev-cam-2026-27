@@ -68,6 +68,7 @@ function startCombat(kind, customEnemies) {
 
 /** Draws up to n cards (max hand size 10), reshuffling the discard pile when the draw pile runs out. */
 function drawCards(n) {
+  if (battle.noDraw) return;
   for (let i = 0; i < n; i++) {
     if (battle.hand.length >= 10) return;
     if (!battle.drawPile.length) {
@@ -97,6 +98,7 @@ function startTurn() {
     if (e.hp > 0) e.block = 0;
   });
   selectedCard = null;
+  battle.noDraw = false;
   drawCards(5 + (hasRelic('satchel') || (hasRelic('satchel_s') && firstTurn) ? 1 : 0));
   render();
 }
@@ -120,7 +122,7 @@ function attackEnemy(e, base) {
 }
 /** True if the card must be aimed at one enemy. */
 function needsTarget(c) {
-  return (c.t == 'A' && !c.all) || c.tgt;
+  return !c.random && ((c.t == 'A' && !c.all) || c.tgt);
 }
 /** Enemies that are still alive. */
 function livingEnemies() {
@@ -169,14 +171,40 @@ function playCard(i, target) {
   battle.energy -= c.c;
   battle.hand.splice(i, 1);
   selectedCard = null;
+
+  if (c.draw) drawCards(c.draw);
   if (c.damage || c.bd) {
-    const dv = (c.damage || 0) + (c.bd ? battle.block : 0),
-      ts = c.all ? livingEnemies() : [target];
-    for (let k = 0; k < (c.hits || 1); k++)
-      ts.forEach((e) => {
-        if (e.hp > 0) attackEnemy(e, dv);
-      });
+    let bonus = 0;
+
+    if (c.strikeBonus) {
+      const strikeCount = run.deck.filter((cardId) => {
+        const card = CARDS[cardId.replace(/\+$/, '')];
+        return card && card.name.toLowerCase().includes('strike');
+      }).length;
+
+      const isThisStrike = c.name.toLowerCase().includes('strike');
+      bonus = c.strikeBonus * Math.max(0, strikeCount - (isThisStrike ? 1 : 0));
+    }
+
+    const exhaustBonus = battle.exhaustPile.length * (c.exhaustBonus || 0);
+
+    const dv = (c.damage || 0) + bonus + exhaustBonus + (c.bd ? battle.block : 0);
+
+    if (c.random) {
+      for (let k = 0; k < (c.hits || 1); k++) {
+        const targets = livingEnemies();
+        if (!targets.length) break;
+        attackEnemy(randomItem(targets), dv);
+      }
+    } else {
+      const ts = c.all ? livingEnemies() : [target];
+      for (let k = 0; k < (c.hits || 1); k++)
+        ts.forEach((e) => {
+          if (e && e.hp > 0) attackEnemy(e, dv);
+        });
+    }
   }
+  
   if (c.block) battle.block += c.block;
   if (c.vulnerable && target) target.vulnerable += c.vulnerable;
   if (c.weak && target) target.weak += c.weak;
@@ -231,9 +259,15 @@ function playCard(i, target) {
   battle.drawPile.push(cardId);
   };
 
+  // TESTING AREA
+  // need to make this look more like a text wall
+  // bskrhhryuoavhbjhaheufh
+if (c.noDraw) battle.noDraw = true;
+  //END OF TESTING AREA
+
   // THIS IS CODE FOR HAVOC, 
   // Surely theres a shorter way to do this but whatever
-  //like it's just the code for the other cards but again
+  // like it's just the code for the other cards but again
   if (c.topdx) {
   const id = battle.drawPile.pop();
   if (!id) return;
@@ -288,11 +322,25 @@ function playCard(i, target) {
 
   combatLog.push('You play ' + c.name + '.');
   (c.exh ? battle.exhaustPile : c.t == 'P' ? battle.exhaustPile : battle.discardPile).push(id);
-  if (c.draw) drawCards(c.draw);
   if (run.hp <= 0) return loseRun();
   if (!livingEnemies().length) return winCombat();
   render();
 }
+
+////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////
+
+function countStrikesInWholeDeck() {
+  const deck = [...run.deck, ...battle.drawPile, ...battle.discardPile, ...battle.hand];
+  return deck.filter((id) => {
+    const baseId = id.replace(/\+$/, '');
+    const card = CARDS[baseId];
+    return card && card.name.toLowerCase().includes('strike');
+  }).length;
+}
+
+//////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////
 /** Drink the potion at slot i (aim it first if it needs a target). */
 function usePotion(i, target) {
   const id = run.potions[i],

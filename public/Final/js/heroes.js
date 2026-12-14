@@ -6,7 +6,7 @@ const HEROES = {
     hp: 80,
     description: 'The last soldier of the Ironclads. Crushes foes with sword and flame against his will.',
     deckSummary: '5 Slash, 4 Guard, 1 Bash',
-    deck: [...Array(5).fill('slash'), ...Array(4).fill('guard'), 'bash', 'anger'],
+    deck: [...Array(5).fill('strike'), ...Array(4).fill('guard'), 'trance', 'trance'],
     rewardCards: IRONCLAD_REWARDS,
     shopOnly: IRONCLAD_SHOP_CARDS,
     startingRelics: ['blood'],

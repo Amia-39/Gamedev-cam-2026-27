@@ -58,6 +58,10 @@ function cardText(c) {
   if (c.exhr) parts.push('Exhaust 1 card at random');
   if (c.topdx) parts.push('Play the top card of your draw pile and exhaust it.');
   if (c.topdisc) parts.push('Put a card from your discard pile on top of your draw pile.');
+  if (c.strikeBonus) parts.push(`Deals ${c.strikeBonus} additional damage for ALL your cards containing "strike"`);
+  if (c.random) parts.push(' To a random enemy');
+  if (c.exhaustBonus) parts.push(` Deals ${c.exhaustBonus} additional damage for each card in your Exhaust pile`);
+  if (c.noDraw) parts.push(' You cannot draw additional cards this turn');
   if (c.t == 'P') parts.push('Power.');
   return parts.join(' ');
 }

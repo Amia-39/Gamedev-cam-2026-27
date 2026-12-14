@@ -29,7 +29,8 @@
 
 /** Every Ironclad card. The starting deck and the reward and shop lists below refer to these ids. */
 const IRONCLAD_CARDS = {
-  slash: { img: 'img/cards/slash.jpg', name: 'Slash', c: 1, t: 'A', damage: 6 },
+  // Common cards
+  strike: { img: 'img/cards/strike.jpg', name: 'Strike', c: 1, t: 'A', damage: 6 },
   guard: { img: 'img/cards/guard.jpg', name: 'Guard', c: 1, t: 'S', block: 5 },
   bash: { img: 'img/cards/bash.jpg', name: 'Bash', c: 2, t: 'A', damage: 8, vulnerable: 2 },
   anger: { img: 'img/cards/anger.jpg', name: 'Anger', c: 0, t: 'A', damage: 6, copy: 1},
@@ -42,22 +43,25 @@ const IRONCLAD_CARDS = {
   headbutt: { img: 'img/cards/headbutt.jpg', name: 'Headbutt', c: 1, t: 'A', damage: 9, topdisc: 1 },
   ironwave: { img: 'img/cards/ironwave.jpg', name: 'Iron Wave', c: 1, t: 'A', block: 5, damage: 5 },
   moltfist: { img: 'img/cards/moltenfist.jpg', name: 'Molten Fist', c: 1, t: 'A', damage: 10, dblv: 1, exh: 1},
-
-
-
-
-
-
-
-
-
-
-
+  perfstrike: { img: 'img/cards/perfstrike.jpg', name: 'Perfect Strike', c: 1, t: 'A', damage: 6, strikeBonus: 2 },
+  pommel: { img: 'img/cards/pommel.jpg', name: 'Pommel Strike', c: 1, t: 'A', damage: 9, draw: 1 },
+  setup: { img: 'img/cards/setup.jpg', name: 'Setup Strike', c: 1, t: 'A', damage: 7, strength: 3 },
+  shrug: { img: 'img/cards/shrug.jpg', name: 'Shrug It Off', c: 1, t: 'S', block: 8, draw: 1 },
+  boomerang: { img: 'img/cards/boomerang.jpg', name: 'Sword Boomerang', c: 1, t: 'A', damage: 3, hits: 3, random: 1 },
+  taunt: { img: 'img/cards/taunt.jpg', name: 'Taunt', c: 1, t: 'S', block: 6, vulnerable: 1 },
+  thunderclap: { img: 'img/cards/thunderclap.jpg', name: 'Thunderclap', c: 1, t: 'A', damage: 4, vulnerable: 1, all: 1 },
+  tremble: { img: 'img/cards/tremble.jpg', name: 'Tremble', c: 1, t: 'S', vulnerable: 3, exh: 1 },
+  grit: { img: 'img/cards/grit.jpg', name: 'True Grit', c: 1, t: 'S', block: 7, exhr: 1 },
+  twinstrike: { img: 'img/cards/twinstrike.jpg', name: 'Twin Strike', c: 1, t: 'A', damage: 5, hits: 2 },
+  //Uncommon cards
+  ashstrike: { img: 'img/cards/ashstrike.jpg', name: 'Ashen Strike', c: 1, t: 'A', damage: 6, exhaustBonus: 3 },
+  trance: { img: 'img/cards/trance.jpg', name: 'Battle Trance', c: 0, t: 'S', draw: 3, noDraw: 1 },
 };
 
 /** What changes when a wanderer card is upgraded at a campfire (only the listed stats are overwritten). */
 const IRONCLAD_UPGRADES = {
-  slash: { damage: 9 },
+  //Common
+  strike: { damage: 9 },
   guard: { block: 8 },
   bash: { damage: 10, vulnerable: 3 },
   anger: { damage: 8 },
@@ -70,11 +74,24 @@ const IRONCLAD_UPGRADES = {
   headbutt: { damage: 12 },
   ironwave: { block: 7, damage: 7 },
   moltfist: { damage: 14 },
+  perfstrike: { strikeBonus: 3 },
+  pommel: { damage: 10, draw: 2 },
+  setup: { damage: 9, strength: 4 },
+  shrug: { block: 11, draw: 1 },
+  boomerang: { hits: 4 },
+  taunt: { block: 7, vulnerable: 2 },
+  thunderclap: { damage: 7 },
+  tremble: { vulnerable: 4 },
+  grit: { block: 9 },
+  twinstrike: { damage: 7 },
+  //Uncommon
+  ashstrike: { exhaustBonus: 4 },
+  trance: { draw: 4 },
 };
 
 /** Cards that can be offered as wanderer combat rewards (and sold in shops). */
 const IRONCLAD_REWARDS = [
-  'bash',
+  //Common
   'anger',
   'armaments',
   'bloodwall',
@@ -85,6 +102,19 @@ const IRONCLAD_REWARDS = [
   'headbutt',
   'ironwave',
   'moltfist',
+  'perfstrike',
+  'pomel',
+  'setup',
+  'shrug',
+  'boomerang',
+  'taunt',
+  'thunderclap',
+  'tremble',
+  'grit',
+  'twinstrike',
+  //Uncommon
+  'ashstrike',
+  'trance',
 ];
 
 /** Cards a wanderer can only find in shops, never as combat rewards. */
